@@ -7,7 +7,6 @@ from .models import *
 from datetime import date
 from threading import Thread
 
-
 def contact(request):
     if request.method == "POST":
         name = (request.POST.get('name') or '').strip()

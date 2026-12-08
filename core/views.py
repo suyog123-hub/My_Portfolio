@@ -87,6 +87,17 @@ def project(request):
         item = Project_items.objects.all()
 
     default_projects = [
+           {
+            'heading': 'Soft Yatri Pvt. Ltd.(Software & IT Training)',
+            'desc': 'Corporate website for Soft Yatri Pvt. Ltd., a Nepal-based technology company building web, mobile, cloud and AI products for businesses, and running practical, career-focused IT training through Soft Yatri Academy.',
+            'category': 'Full Stack',
+            'language_used': 'Next.js React TypeScript Django DRF',
+            'status': 'Live',
+            'github_url': None,
+            'url': 'https://www.softyatri.com/',
+            'image_url': 'images/softyatri.png',
+            'is_default': True,
+        },
                 {
             'heading': 'Heramba Store(E-commerce)',
             'desc': 'An online shopping store with product browsing, cart management, and order handling, built with a clean responsive storefront for a smooth buying experience.',

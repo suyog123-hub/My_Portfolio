@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-{% load static %}
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1634,7 +1634,7 @@
   <header id="header" class="nx-header" role="banner">
     <div class="nx-header-inner">
       <!-- Logo -->
-      <a href="{% url 'home' %}" class="nx-logo" aria-label="Home — Suyog Khadka">
+      <a href="index.html" class="nx-logo" aria-label="Home — Suyog Khadka">
         <span class="nx-logo-text">
           <span class="nx-bracket">&lt;</span>Suyog<span class="nx-bracket">/&gt;</span>
           <span class="nx-cursor" aria-hidden="true"></span>
@@ -1645,22 +1645,22 @@
       <nav class="nx-nav" role="navigation" aria-label="Main navigation">
         <ul class="nx-nav-list">
           <li class="nx-nav-item">
-            <a href="{% url 'home' %}" class="nx-link">
+            <a href="index.html" class="nx-link">
               <i class="bi bi-house" aria-hidden="true"></i><span>Home</span>
             </a>
           </li>
           <li class="nx-nav-item">
-            <a href="{% url 'project' %}" class="nx-link">
+            <a href="project.html" class="nx-link">
               <i class="bi bi-folder" aria-hidden="true"></i><span>Projects</span>
             </a>
           </li>
           <li class="nx-nav-item">
-            <a href="{% url 'testinomial' %}" class="nx-link">
+            <a href="testimonials.html" class="nx-link">
               <i class="bi bi-chat-quote" aria-hidden="true"></i><span>Testimonials</span>
             </a>
           </li>
           <li class="nx-nav-item">
-            <a href="{% url 'contact' %}" class="nx-link">
+            <a href="contact.html" class="nx-link">
               <i class="bi bi-envelope" aria-hidden="true"></i><span>Contact</span>
             </a>
           </li>
@@ -1693,19 +1693,19 @@
     <div class="nx-mobile-bg" id="nxMobileBg"></div>
     <div class="nx-mobile-panel">
       <nav class="nx-mobile-links" aria-label="Mobile navigation">
-        <a href="{% url 'home' %}" class="nx-mobile-link">
+        <a href="index.html" class="nx-mobile-link">
           <i class="bi bi-house" aria-hidden="true"></i><span>Home</span>
         </a>
-        <a href="{% url 'home' %}" class="nx-mobile-link">
+        <a href="index.html" class="nx-mobile-link">
           <i class="bi bi-person" aria-hidden="true"></i><span>About</span>
         </a>
-        <a href="{% url 'project' %}" class="nx-mobile-link">
+        <a href="project.html" class="nx-mobile-link">
           <i class="bi bi-folder" aria-hidden="true"></i><span>Projects</span>
         </a>
-        <a href="{% url 'testinomial' %}" class="nx-mobile-link">
+        <a href="testimonials.html" class="nx-mobile-link">
           <i class="bi bi-chat-quote" aria-hidden="true"></i><span>Testimonials</span>
         </a>
-        <a href="{% url 'contact' %}" class="nx-mobile-link">
+        <a href="contact.html" class="nx-mobile-link">
           <i class="bi bi-envelope" aria-hidden="true"></i><span>Contact</span>
         </a>
       </nav>
@@ -1723,7 +1723,47 @@
     </div>
   </div>
 
-  {% block content %}{% endblock content %}
+  
+
+
+
+<section class="page-section" style="min-height:80vh;display:flex;align-items:center;">
+  <div class="container text-center">
+
+    <div class="terminal-window" style="max-width:700px;margin:0 auto;" data-aos="zoom-in" data-aos-delay="200">
+      <div class="terminal-bar">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+        <span class="terminal-label">main.py</span>
+      </div>
+      <div class="terminal-body" style="padding:40px 30px;">
+        <div class="terminal-line"><span class="prompt">$</span><span class="cmd">python main.py</span></div>
+        <div class="terminal-line output" style="padding-left:20px;font-size:1.5rem;font-weight:800;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-family:var(--font-display);line-height:1.5;">
+          Welcome to Suyog's Portfolio
+        </div>
+        <div class="terminal-line output" style="padding-left:20px;margin-top:12px;">
+          Django Developer &middot; Python Enthusiast &middot; Backend Architect
+        </div>
+        <div class="terminal-line" style="margin-top:24px;justify-content:center;gap:16px;flex-wrap:wrap;">
+          <a href="index.html" class="btn-glow"><i class="bi bi-house"></i> Home</a>
+          <a href="project.html" class="btn-ghost"><i class="bi bi-folder"></i> Projects</a>
+          <a href="contact.html" class="btn-ghost"><i class="bi bi-envelope"></i> Contact</a>
+        </div>
+        <div class="terminal-line" style="margin-top:24px;"><span class="prompt">$</span><span style="color:var(--accent);animation:blink 1s step-end infinite;">_</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+@keyframes blink { 50%{opacity:0} }
+@media (max-width: 480px) {
+  .terminal-body { padding: 28px 16px !important; }
+  .terminal-body .output { font-size: 1.2rem !important; }
+}
+</style>
 
   <!-- Footer -->
   <footer id="footer" class="nx-footer" role="contentinfo">
@@ -1732,7 +1772,7 @@
 
       <!-- Logo -->
       <div data-nx-reveal>
-        <a href="{% url 'home' %}" class="nx-footer-logo" aria-label="Back to top">
+        <a href="index.html" class="nx-footer-logo" aria-label="Back to top">
           <div class="nx-footer-logo-glow" aria-hidden="true"></div>
           <span class="nx-footer-logo-text">
             <span class="nx-footer-bracket">&lt;</span>Suyog<span class="nx-footer-bracket">/&gt;</span>
@@ -1775,11 +1815,11 @@
 
       <!-- Quick Links -->
       <nav class="nx-footer-links" data-nx-reveal aria-label="Footer navigation">
-        <a href="{% url 'home' %}" class="nx-footer-link">Home <span class="nx-link-arrow" aria-hidden="true">&rarr;</span></a>
-        <a href="{% url 'home' %}" class="nx-footer-link">About <span class="nx-link-arrow" aria-hidden="true">&rarr;</span></a>
-        <a href="{% url 'project' %}" class="nx-footer-link">Projects <span class="nx-link-arrow" aria-hidden="true">&rarr;</span></a>
-        <a href="{% url 'testinomial' %}" class="nx-footer-link">Testimonials <span class="nx-link-arrow" aria-hidden="true">&rarr;</span></a>
-        <a href="{% url 'contact' %}" class="nx-footer-link">Contact <span class="nx-link-arrow" aria-hidden="true">&rarr;</span></a>
+        <a href="index.html" class="nx-footer-link">Home <span class="nx-link-arrow" aria-hidden="true">&rarr;</span></a>
+        <a href="index.html" class="nx-footer-link">About <span class="nx-link-arrow" aria-hidden="true">&rarr;</span></a>
+        <a href="project.html" class="nx-footer-link">Projects <span class="nx-link-arrow" aria-hidden="true">&rarr;</span></a>
+        <a href="testimonials.html" class="nx-footer-link">Testimonials <span class="nx-link-arrow" aria-hidden="true">&rarr;</span></a>
+        <a href="contact.html" class="nx-footer-link">Contact <span class="nx-link-arrow" aria-hidden="true">&rarr;</span></a>
       </nav>
 
       <!-- Animated Divider -->
@@ -2046,7 +2086,8 @@
         link.addEventListener('click', function(e){
           const href = this.getAttribute('href');
           if(!href || href.startsWith('#') || href.startsWith('javascript:') || href.startsWith('mailto:') || href.startsWith('http') || this.target === '_blank') return;
-          if(href === window.location.pathname) return;
+          const curFile = window.location.pathname.split('/').pop() || 'index.html';
+          if(href.split('/').pop() === curFile) return;
           e.preventDefault();
           overlay.classList.add('active');
           setTimeout(() => { window.location.href = href; }, 160);
@@ -2083,9 +2124,10 @@
 
     /* --- Active link detection --- */
     (function(){
-      const currentPath = window.location.pathname;
+      const currentFile = window.location.pathname.split('/').pop() || 'index.html';
       document.querySelectorAll('.nx-link, .nx-mobile-link').forEach(link => {
-        if(link.getAttribute('href') === currentPath) link.classList.add('active');
+        const href = (link.getAttribute('href') || '').split('/').pop();
+        if(href === currentFile) link.classList.add('active');
       });
     })();
 
@@ -2547,11 +2589,7 @@
     })();
   </script>
 
-  {% if messages %}
-    {% for message in messages %}
-    <div class="flash-msg"><i class="bi bi-check-circle me-2"></i>{{ message }}</div>
-    {% endfor %}
-  {% endif %}
+  <!-- flash messages are injected by JS on this frontend-only site -->
 
 </body>
 </html>

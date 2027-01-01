@@ -1,49 +1,85 @@
-# Suyog Khadka — Portfolio (Frontend Only)
+# Suyog Khadka — Portfolio (React SPA)
 
-A completely static, backend-free version of the portfolio. No Django, no database, no server code — just HTML, CSS assets, and JavaScript. All content (projects, testimonials, skills, timeline, contact info) is the same as the previous Django version.
+A React + Vite single-page application. No Django, no database, no server
+code, and no legacy static HTML pages — routing is handled in React
+(`react-router-dom`) and all images live in `public/images/`.
 
-## Pages
+## Pages (React routes)
 
-| File | Page |
+| Route | Page |
 | --- | --- |
-| `index.html` | Home (hero, about, skills wheel, experience timeline) |
-| `project.html` | Projects (9 projects) |
-| `testimonials.html` | Testimonials (carousel + feedback form) |
-| `contact.html` | Contact (info card + message form) |
-| `main.html` | Landing/terminal page (`/main/` before) |
-| `testinomial.html` | Redirect stub to `testimonials.html` (kept for the old misspelled URL) |
-
-Images live in `assets/images/` (including `assets/images/skills/`). The old uploaded `media/` folder is untouched on disk but is not used by the site (the database had no published rows referencing it).
+| `/` | Home (hero, about, skills wheel, experience timeline) |
+| `/project` | Projects (9 projects) |
+| `/testimonials` | Testimonials (carousel + feedback form) |
+| `/testinomial` | Redirects to `/testimonials` (old misspelled URL) |
+| `/contact` | Contact (info card + message form) |
+| `/main` | Landing/terminal page |
 
 ## Run locally
 
-Any static server works, e.g.:
-
 ```sh
-python3 -m http.server 8000
-# then open http://localhost:8000
+npm install
+npm run dev
 ```
 
-Opening `index.html` directly from disk also works.
+## Build & preview
 
-## Deploy
+```sh
+npm run build
+npm run preview
+```
 
-Deploy the folder as-is to any static host — GitHub Pages, Netlify, Vercel, Cloudflare Pages, etc. There is no build step.
+## Deploy (Vercel)
 
-## Notes on behaviour (changes forced by removing the backend)
+This repo is a standard Vite app — Vercel detects it automatically
+(`npm run build`, output `dist/`). SPA fallback for direct visits to
+`/project`, `/contact`, etc. is configured in `vercel.json` (and in
+`public/_redirects` for Netlify / Cloudflare Pages).
 
-- **Age** on the home page was computed by the Django view from the birth date (2005-04-16); it is now computed in the browser with the same logic, so it stays correct over time.
-- **Contact form**: submissions are validated and saved in the visitor's browser (`localStorage` key `contactMessages`) with the same loading/success animation. Nothing is emailed — there is no server to send mail.
-- **Feedback form** (testimonials page): submissions are saved locally (`localStorage` key `pendingTestimonials`), mirroring the old behaviour where feedback was stored unpublished (`is_active=False`) and never auto-appeared in the carousel.
-- One pre-existing bug was fixed during conversion: the about-terminal cursor line passed `undefined` text to the typewriter, throwing a `TypeError` every 50 ms. It now falls back to an empty string; visuals are unchanged.
+### Fixing Cloudflare Error 1000 — "DNS points to prohibited IP"
+
+Error 1000 is a **DNS setting in the Cloudflare dashboard**, not a code
+error: the domain's A/AAAA record pointed at a Cloudflare IP address
+(e.g. `104.*`, `172.67.*`, `2606:4700:*`), so Cloudflare was trying to
+fetch the site from itself. Changing code alone cannot fix it — do this
+once in [dash.cloudflare.com](https://dash.cloudflare.com):
+
+1. Select **suyog87.com.np** → **DNS → Records**.
+2. Delete any `@` or `www` A/AAAA record pointing to a Cloudflare IP.
+3. Add the Vercel records below, both set to **DNS only** (grey cloud,
+   proxy **off** — never proxy a Vercel domain through Cloudflare):
+   - **A** — `@` → `76.76.21.21`
+   - **CNAME** — `www` → `cname.vercel-dns.com`
+4. In Vercel, confirm the custom domain `suyog87.com.np` is attached to
+   this project and shows as verified.
+5. Wait for propagation (usually a few minutes), then verify with
+   `curl -I https://suyog87.com.np` — it should no longer return the
+   Error 1000 page.
+
+## Notes on behaviour
+
+- **Age** on the home page is computed in the browser from the birth date
+  (2005-04-16), so it stays correct over time.
+- **Contact form**: submissions are validated and saved in the visitor's
+  browser (`localStorage` key `contactMessages`) with the same loading/success
+  animation. Nothing is emailed — there is no server to send mail.
+- **Feedback form** (testimonials page): submissions are saved locally
+  (`localStorage` key `pendingTestimonials`), mirroring the old behaviour
+  where feedback was stored unpublished (`is_active=False`) and never
+  auto-appeared in the carousel.
 
 ## Editing content
 
-- **Projects**: edit the `<article class="proj-card …">` cards in `project.html`.
-- **Testimonials**: edit the `.tst-slide` blocks in `testimonials.html`.
-- **Skills**: edit the `SKILLS` array in the inline script in `index.html` (icon files are in `assets/images/skills/`).
-- **Timeline/about/contact details**: plain HTML in `index.html` / `contact.html`.
+- Projects: `src/data/projects.js`
+- Skills: `src/data/skills.js`
+- Testimonials: `src/data/testimonials.js`
+- Pages: `src/pages/` · Shared chrome: `src/components/`
+- Styles: `src/styles/` · Images: `public/images/`
 
 ## History
 
-This site was converted from a Django project. The Django code remains recoverable from git history (commit `ce6f132` and earlier).
+This site was converted Django → static HTML → React SPA. The legacy
+static HTML pages (`contact.html`, `project.html`, etc.) and the duplicate
+`assets/` folder were removed; the React app in `src/` + `public/` is now
+the only source. The old versions remain recoverable from git history
+(commits before the React conversion).
